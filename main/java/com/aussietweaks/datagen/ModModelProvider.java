@@ -1,28 +1,120 @@
 package com.aussietweaks.datagen;
 
-import com.aussietweaks.item.ModArmorMaterials;
+import com.aussietweaks.block.CustomVaultStates;
+import com.aussietweaks.client.render.CopperShieldRenderer;
 import com.aussietweaks.item.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.Map;
+import java.util.Optional;
+
 
 public class ModModelProvider extends FabricModelProvider {
+
+    private static final ModelTemplate VAULT_TEMPLATE = new ModelTemplate(
+            Optional.of(Identifier.withDefaultNamespace("block/vault")),
+            Optional.empty(),
+            TextureSlot.FRONT,
+            TextureSlot.SIDE,
+            TextureSlot.TOP,
+            TextureSlot.BOTTOM
+    );
+
+
     public ModModelProvider(FabricPackOutput output) {
         super(output);
     }
 
     @Override
-    public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
+    public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
+        Identifier activeModelId = Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_active");
+        TextureMapping activeTextures = new TextureMapping()
+                .put(TextureSlot.FRONT, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_front_active")))
+                .put(TextureSlot.SIDE, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_side_active")))
+                .put(TextureSlot.TOP, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_top_active")))
+                .put(TextureSlot.BOTTOM, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_bottom")));
 
+        VAULT_TEMPLATE.create(activeModelId, activeTextures, blockStateModelGenerator.modelOutput);
+
+        Identifier inactiveModelId = Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault");
+        TextureMapping inactiveTextures = new TextureMapping()
+                .put(TextureSlot.FRONT, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_front_off")))
+                .put(TextureSlot.SIDE, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_side_off")))
+                .put(TextureSlot.TOP, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_top")))
+                .put(TextureSlot.BOTTOM, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_vault_bottom")));
+
+        VAULT_TEMPLATE.create(inactiveModelId, inactiveTextures, blockStateModelGenerator.modelOutput);
+        generateTrialSpawnerWithOceanState(blockStateModelGenerator);
+    }
+
+    private void generateTrialSpawnerWithOceanState(BlockModelGenerators generator) {
+        var dispatch = PropertyDispatch.initial(
+                BlockStateProperties.TRIAL_SPAWNER_STATE,
+                BlockStateProperties.OMINOUS,
+                CustomVaultStates.OCEAN_SPAWNER
+        );
+
+        Identifier oceanInactiveModelId = Identifier.fromNamespaceAndPath(
+                "aussietweaks", "block/ocean_trial_spawner"
+        );
+        TextureMapping inactiveTextures = new TextureMapping()
+                .put(TextureSlot.TOP, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_trial_spawner_top_inactive")))
+                .put(TextureSlot.BOTTOM, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_trial_spawner_bottom")))
+                .put(TextureSlot.SIDE, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_trial_spawner_side_inactive")));
+        ModelTemplates.CUBE_BOTTOM_TOP.create(oceanInactiveModelId, inactiveTextures, generator.modelOutput);
+
+        Identifier oceanActiveModelId = Identifier.fromNamespaceAndPath(
+                "aussietweaks", "block/ocean_trial_spawner_active"
+        );
+        TextureMapping activeTextures = new TextureMapping()
+                .put(TextureSlot.TOP, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_trial_spawner_top_active")))
+                .put(TextureSlot.BOTTOM, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_trial_spawner_bottom")))
+                .put(TextureSlot.SIDE, new Material(Identifier.fromNamespaceAndPath("aussietweaks", "block/ocean_trial_spawner_side_active")));
+        ModelTemplates.CUBE_BOTTOM_TOP.create(oceanActiveModelId, activeTextures, generator.modelOutput);
+
+        for (TrialSpawnerState state : TrialSpawnerState.values()) {
+            for (boolean ominous : new boolean[]{false, true}) {
+                for (boolean isOcean : new boolean[]{false, true}) {
+                    if (isOcean) {
+                        Identifier model = (state == TrialSpawnerState.ACTIVE || state == TrialSpawnerState.EJECTING_REWARD)
+                                ? oceanActiveModelId
+                                : oceanInactiveModelId;
+                        dispatch.select(state, ominous, true, BlockModelGenerators.plainVariant(model));
+                    } else {
+                        String ominousSuffix = ominous ? "_ominous" : "";
+                        String vanillaSuffix = switch (state) {
+                            case ACTIVE, EJECTING_REWARD -> "_" + state.getSerializedName() + ominousSuffix;
+                            default -> ominousSuffix;
+                        };
+                        Identifier vanillaModelId = ModelLocationUtils.getModelLocation(Blocks.TRIAL_SPAWNER, vanillaSuffix);
+                        dispatch.select(state, ominous, false, BlockModelGenerators.plainVariant(vanillaModelId));
+                    }
+                }
+            }
+        }
+
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(Blocks.TRIAL_SPAWNER).with(dispatch)
+        );
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+
         itemModelGenerators.generateFlatItem(ModItems.NETHER_STAR_DUST, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.NETHER_STAR_STEAK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ALLAY_WING, ModelTemplates.FLAT_ITEM);
@@ -158,6 +250,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.DEEPSLATE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BLACKSTONE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.SULFUR_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.ICE_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.COPPER_MACE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.IRON_MACE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.GOLD_MACE, ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -174,6 +267,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.COMPENDIUM_DIAMOND_ARMOR, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.COMPENDIUM_RANGED, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.COMPENDIUM_WINDSWEPT_MACE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.COMPENDIUM_TRIDENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.COMPENDIUM_ICEBALL, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.HANDLE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.COPPER_BLADE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.IRON_BLADE, ModelTemplates.FLAT_ITEM);
@@ -203,7 +298,38 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.IRON_CORE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.GOLD_CORE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.DIAMOND_CORE, ModelTemplates.FLAT_ITEM);
+        generateCopperShield(itemModelGenerators, ModItems.COPPER_SHIELD);
+        itemModelGenerators.generateFlatItem(ModItems.OCEAN_RUIN_KEY, ModelTemplates.FLAT_ITEM);
+
 
         itemModelGenerators.generateTrimmableArmorSet(ModItems.ARMADILLO_HELMET, ModItems.ARMADILLO_CHESTPLATE, ModItems.ARMADILLO_LEGGINGS,
-                ModItems.ARMADILLO_BOOTS, false, Map.of());    }
+                ModItems.ARMADILLO_BOOTS, false, Map.of());
+
+        itemModelGenerators.generateTrimmableArmorSet(ModItems.PHANTOM_HELMET, ModItems.PHANTOM_CHESTPLATE, ModItems.PHANTOM_LEGGINGS,
+                                                      ModItems.PHANTOM_BOOTS, false, Map.of());
+
+    }
+
+    private void generateCopperShield(ItemModelGenerators generator, Item shieldItem) {
+        ItemModel.Unbaked normalModel = ItemModelUtils.specialModel(
+                Identifier.withDefaultNamespace("item/shield"),
+                CopperShieldRenderer.DEFAULT_TRANSFORMATION,
+                CopperShieldRenderer.Unbaked.INSTANCE
+        );
+
+        ItemModel.Unbaked blockingModel = ItemModelUtils.specialModel(
+                Identifier.withDefaultNamespace("item/shield_blocking"),
+                CopperShieldRenderer.DEFAULT_TRANSFORMATION,
+                CopperShieldRenderer.Unbaked.INSTANCE
+        );
+
+        generator.itemModelOutput.accept(
+                shieldItem,
+                ItemModelUtils.conditional(
+                        ItemModelUtils.isUsingItem(),
+                        blockingModel,
+                        normalModel
+                )
+        );
+    }
 }

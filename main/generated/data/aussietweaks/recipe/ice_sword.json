@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "stone_sword",
+  "key": {
+    "R": "minecraft:blue_ice",
+    "X": "minecraft:stick"
+  },
+  "pattern": [
+    "R",
+    "R",
+    "X"
+  ],
+  "result": {
+    "id": "aussietweaks:ice_sword"
+  }
+}

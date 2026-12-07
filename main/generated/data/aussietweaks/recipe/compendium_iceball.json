@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:blue_ice",
+    "minecraft:blue_ice",
+    "minecraft:book",
+    "aussietweaks:compendium_iceball"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aussietweaks:compendium_iceball"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:vault",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 1
+          },
+          "name": "aussietweaks:ocean_ruin_key",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_potion",
+              "id": "minecraft:water_breathing"
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
+            }
+          ],
+          "name": "minecraft:potion"
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 3,
+              "min": 2
+            }
+          },
+          "name": "aussietweaks:fried_nautilus_meat"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -578,7 +578,7 @@ public class ModLootTableModifiers {
         if(key.identifier().equals(Identifier.withDefaultNamespace("entities/zombie"))) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.01f, 0.01f))
+                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.015f, 0.01f))
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
                     .when(LootItemKilledByPlayerCondition.killedByPlayer());
@@ -587,7 +587,7 @@ public class ModLootTableModifiers {
         if(key.identifier().equals(Identifier.withDefaultNamespace("entities/zombie"))) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.01f, 0.01f))
+                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.015f, 0.01f))
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
                     .when(LootItemKilledByPlayerCondition.killedByPlayer());
@@ -596,7 +596,7 @@ public class ModLootTableModifiers {
         if(key.identifier().equals(Identifier.withDefaultNamespace("entities/zombie"))) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.01f, 0.01f))
+                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.015f, 0.01f))
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
                     .when(LootItemKilledByPlayerCondition.killedByPlayer());
@@ -634,6 +634,42 @@ public class ModLootTableModifiers {
                     .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.01f, 0.01f))
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer());
+            builder.pool(poolBuilder.build());
+        }
+        if(key.identifier().equals(Identifier.withDefaultNamespace("entities/frostbite"))) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.02f, 0.01f))
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer());
+            builder.pool(poolBuilder.build());
+        }
+        if(key.identifier().equals(Identifier.withDefaultNamespace("entities/frostbite"))) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.01f, 0.01f))
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer());
+            builder.pool(poolBuilder.build());
+        }
+        if(key.identifier().equals(Identifier.withDefaultNamespace("entities/frostbite"))) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.01f, 0.01f))
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer());
+            builder.pool(poolBuilder.build());
+        }
+        if(key.identifier().equals(Identifier.withDefaultNamespace("entities/frostbite"))) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.03f, 0.01f))
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_ICEBALL))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build())
                     .when(LootItemKilledByPlayerCondition.killedByPlayer());
             builder.pool(poolBuilder.build());
@@ -677,7 +713,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ANCIENT_CITY.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.05f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -685,7 +721,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ANCIENT_CITY.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.05f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -693,7 +729,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ANCIENT_CITY.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.05f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -701,7 +737,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ABANDONED_CAMP_COMMON_CHEST.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -709,7 +745,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ABANDONED_CAMP_BARREL.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -717,7 +753,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ABANDONED_CAMP_SECRET_CHEST.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -725,7 +761,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ABANDONED_CAMP_SECRET_CHEST.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -733,7 +769,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ABANDONED_CAMP_SECRET_CHEST.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -861,7 +897,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.BASTION_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -869,7 +905,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.BASTION_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -877,7 +913,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.BASTION_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -893,7 +929,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.BURIED_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -901,7 +937,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.BURIED_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -909,7 +945,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.BURIED_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -917,7 +953,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.DESERT_PYRAMID.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -925,7 +961,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.DESERT_PYRAMID.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -933,7 +969,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.DESERT_PYRAMID.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -941,7 +977,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.DESERT_PYRAMID.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -949,7 +985,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.DESERT_PYRAMID.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -957,7 +993,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.DESERT_PYRAMID.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -965,7 +1001,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.END_CITY_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.06f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -973,7 +1009,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.END_CITY_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.06f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -981,7 +1017,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.END_CITY_TREASURE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.06f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1013,7 +1049,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.JUNGLE_TEMPLE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.3f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1021,7 +1057,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.NETHER_BRIDGE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1029,7 +1065,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.NETHER_BRIDGE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1037,7 +1073,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.NETHER_BRIDGE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1045,7 +1081,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.NETHER_BRIDGE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1053,7 +1089,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.NETHER_BRIDGE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1061,7 +1097,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.NETHER_BRIDGE.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_DIAMOND_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1069,7 +1105,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.PILLAGER_OUTPOST.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1077,7 +1113,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.PILLAGER_OUTPOST.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1085,7 +1121,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.PILLAGER_OUTPOST.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1101,7 +1137,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.RUINED_PORTAL.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1109,7 +1145,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.RUINED_PORTAL.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1117,7 +1153,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.RUINED_PORTAL.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_GOLD_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1125,75 +1161,75 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.RUINED_PORTAL.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(poolBuilder.build());
+        }
+        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
         }
-        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
-        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
-        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
-        if(BuiltInLootTables.SHIPWRECK_TREASURE.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
-        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.06f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
-        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.06f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
-        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.06f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
-        if(BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
-                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
-            builder.pool(poolBuilder.build());
-        }
         if(BuiltInLootTables.STRONGHOLD_CORRIDOR.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
@@ -1261,7 +1297,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.STRONGHOLD_LIBRARY.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.12f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.16f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1269,7 +1305,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.STRONGHOLD_LIBRARY.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.12f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.16f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1277,7 +1313,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.STRONGHOLD_LIBRARY.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.12f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.16f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1293,7 +1329,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.UNDERWATER_RUIN_BIG.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.05f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1301,7 +1337,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.UNDERWATER_RUIN_BIG.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.05f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1309,7 +1345,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.UNDERWATER_RUIN_BIG.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.05f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1317,7 +1353,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.WOODLAND_MANSION.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1325,7 +1361,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.WOODLAND_MANSION.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1333,7 +1369,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.WOODLAND_MANSION.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1341,7 +1377,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.WOODLAND_MANSION.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.08f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.2f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1349,7 +1385,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.VILLAGE_ARMORER.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.3f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1357,7 +1393,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.VILLAGE_FLETCHER.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.3f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_RANGED))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1365,7 +1401,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.VILLAGE_TOOLSMITH.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.3f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_TOOLS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1373,7 +1409,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.VILLAGE_WEAPONSMITH.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.15f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.3f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1477,7 +1513,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ABANDONED_MINESHAFT.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.05f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_ARMOR))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());
@@ -1485,7 +1521,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.ABANDONED_MINESHAFT.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.04f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(ModItems.COMPENDIUM_IRON_WEAPONS))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(poolBuilder.build());

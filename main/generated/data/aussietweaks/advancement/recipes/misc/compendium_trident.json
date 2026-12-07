@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_compendium_trident": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aussietweaks:compendium_trident"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "aussietweaks:compendium_trident"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_compendium_trident"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aussietweaks:compendium_trident"
+    ]
+  }
+}

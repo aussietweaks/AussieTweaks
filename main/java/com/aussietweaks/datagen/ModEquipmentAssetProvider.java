@@ -28,7 +28,12 @@ public class ModEquipmentAssetProvider implements DataProvider {
                 EquipmentClientInfo.builder()
                         .addHumanoidLayers(Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "armadillo"))
                         .build());
+
+        consumer.accept(ModArmorMaterials.PHANTOM_KEY, EquipmentClientInfo.builder()
+                .addHumanoidLayers(Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "phantom"))
+                .build());
     }
+
 
     @Override
     public CompletableFuture<?> run(final CachedOutput cache) {

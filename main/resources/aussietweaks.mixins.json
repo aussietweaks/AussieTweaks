@@ -5,6 +5,7 @@
 	"mixins": [
 		"ExampleMixin",
 		"PhantomLeaderMixin",
+		"PhantomSpawnMixin",
 		"PhantomRendererMixin",
 		"PhantomRenderStateMixin",
 		"ZombieRenderStateMixin",
@@ -14,8 +15,21 @@
 		"ExperienceOrbRendererMixin",
 		"ServerAdvancementManagerMixin",
 		"AdvancementNodeAccessor",
-		"TreeNodePositionMixin"
+		"TreeNodePositionMixin",
+		"StructureStartMixin",
+		"VaultStateMixin",
+		"VaultBlockEntityServerMixin",
+		"VaultSharedDataAccessor",
+		"VaultServerDataAccessor",
+		"VaultBlockMixin",
+		"OceanRuinPieceMixin",
+		"TrialSpawnerBlockMixin",
+		"TrialSpawnerAccessor",
+		"TrialSpawnerMixin"
 	],
+	"client": [
+		"VaultBlockEntityClientMixin"],
+
 	"injectors": {
 		"defaultRequire": 1
 	},

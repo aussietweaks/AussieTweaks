@@ -55,7 +55,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:ghast"
+            "minecraft:entity_type": "minecraft:frostbite"
           }
         }
       },
@@ -67,7 +67,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:guardian"
+            "minecraft:entity_type": "minecraft:ghast"
           }
         }
       },
@@ -79,7 +79,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:hoglin"
+            "minecraft:entity_type": "minecraft:guardian"
           }
         }
       },
@@ -91,7 +91,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:husk"
+            "minecraft:entity_type": "minecraft:hoglin"
           }
         }
       },
@@ -103,7 +103,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:magma_cube"
+            "minecraft:entity_type": "minecraft:husk"
           }
         }
       },
@@ -115,7 +115,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:phantom"
+            "minecraft:entity_type": "minecraft:magma_cube"
           }
         }
       },
@@ -127,7 +127,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:piglin"
+            "minecraft:entity_type": "minecraft:phantom"
           }
         }
       },
@@ -139,7 +139,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:piglin_brute"
+            "minecraft:entity_type": "minecraft:piglin"
           }
         }
       },
@@ -163,7 +163,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:pillager"
+            "minecraft:entity_type": "minecraft:piglin_brute"
           }
         }
       },
@@ -175,7 +175,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:ravager"
+            "minecraft:entity_type": "minecraft:pillager"
           }
         }
       },
@@ -187,7 +187,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:shulker"
+            "minecraft:entity_type": "minecraft:ravager"
           }
         }
       },
@@ -199,7 +199,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:silverfish"
+            "minecraft:entity_type": "minecraft:shulker"
           }
         }
       },
@@ -211,7 +211,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:skeleton"
+            "minecraft:entity_type": "minecraft:silverfish"
           }
         }
       },
@@ -223,7 +223,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:slime"
+            "minecraft:entity_type": "minecraft:skeleton"
           }
         }
       },
@@ -235,7 +235,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:spider"
+            "minecraft:entity_type": "minecraft:slime"
           }
         }
       },
@@ -247,7 +247,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:stray"
+            "minecraft:entity_type": "minecraft:spider"
           }
         }
       },
@@ -259,7 +259,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:vex"
+            "minecraft:entity_type": "minecraft:stray"
           }
         }
       },
@@ -271,7 +271,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:vindicator"
+            "minecraft:entity_type": "minecraft:vex"
           }
         }
       },
@@ -295,7 +295,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:witch"
+            "minecraft:entity_type": "minecraft:vindicator"
           }
         }
       },
@@ -307,7 +307,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:wither"
+            "minecraft:entity_type": "minecraft:witch"
           }
         }
       },
@@ -319,7 +319,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:wither_skeleton"
+            "minecraft:entity_type": "minecraft:wither"
           }
         }
       },
@@ -331,7 +331,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:zoglin"
+            "minecraft:entity_type": "minecraft:wither_skeleton"
           }
         }
       },
@@ -343,7 +343,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:zombie"
+            "minecraft:entity_type": "minecraft:zoglin"
           }
         }
       },
@@ -355,13 +355,25 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "minecraft:entity_type": "minecraft:zombie_villager"
+            "minecraft:entity_type": "minecraft:zombie"
           }
         }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "kill_mob_36": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:zombie_villager"
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    },
+    "kill_mob_37": {
       "conditions": {
         "entity": {
           "type": "minecraft:entity_properties",
@@ -569,6 +581,9 @@
     ],
     [
       "kill_mob_36"
+    ],
+    [
+      "kill_mob_37"
     ]
   ],
   "rewards": {

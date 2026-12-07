@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "ocean=false,ominous=false,trial_spawner_state=active": {
+      "model": "minecraft:block/trial_spawner_active"
+    },
+    "ocean=false,ominous=false,trial_spawner_state=cooldown": {
+      "model": "minecraft:block/trial_spawner"
+    },
+    "ocean=false,ominous=false,trial_spawner_state=ejecting_reward": {
+      "model": "minecraft:block/trial_spawner_ejecting_reward"
+    },
+    "ocean=false,ominous=false,trial_spawner_state=inactive": {
+      "model": "minecraft:block/trial_spawner"
+    },
+    "ocean=false,ominous=false,trial_spawner_state=waiting_for_players": {
+      "model": "minecraft:block/trial_spawner"
+    },
+    "ocean=false,ominous=false,trial_spawner_state=waiting_for_reward_ejection": {
+      "model": "minecraft:block/trial_spawner"
+    },
+    "ocean=false,ominous=true,trial_spawner_state=active": {
+      "model": "minecraft:block/trial_spawner_active_ominous"
+    },
+    "ocean=false,ominous=true,trial_spawner_state=cooldown": {
+      "model": "minecraft:block/trial_spawner_ominous"
+    },
+    "ocean=false,ominous=true,trial_spawner_state=ejecting_reward": {
+      "model": "minecraft:block/trial_spawner_ejecting_reward_ominous"
+    },
+    "ocean=false,ominous=true,trial_spawner_state=inactive": {
+      "model": "minecraft:block/trial_spawner_ominous"
+    },
+    "ocean=false,ominous=true,trial_spawner_state=waiting_for_players": {
+      "model": "minecraft:block/trial_spawner_ominous"
+    },
+    "ocean=false,ominous=true,trial_spawner_state=waiting_for_reward_ejection": {
+      "model": "minecraft:block/trial_spawner_ominous"
+    },
+    "ocean=true,ominous=false,trial_spawner_state=active": {
+      "model": "aussietweaks:block/ocean_trial_spawner_active"
+    },
+    "ocean=true,ominous=false,trial_spawner_state=cooldown": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    },
+    "ocean=true,ominous=false,trial_spawner_state=ejecting_reward": {
+      "model": "aussietweaks:block/ocean_trial_spawner_active"
+    },
+    "ocean=true,ominous=false,trial_spawner_state=inactive": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    },
+    "ocean=true,ominous=false,trial_spawner_state=waiting_for_players": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    },
+    "ocean=true,ominous=false,trial_spawner_state=waiting_for_reward_ejection": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    },
+    "ocean=true,ominous=true,trial_spawner_state=active": {
+      "model": "aussietweaks:block/ocean_trial_spawner_active"
+    },
+    "ocean=true,ominous=true,trial_spawner_state=cooldown": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    },
+    "ocean=true,ominous=true,trial_spawner_state=ejecting_reward": {
+      "model": "aussietweaks:block/ocean_trial_spawner_active"
+    },
+    "ocean=true,ominous=true,trial_spawner_state=inactive": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    },
+    "ocean=true,ominous=true,trial_spawner_state=waiting_for_players": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    },
+    "ocean=true,ominous=true,trial_spawner_state=waiting_for_reward_ejection": {
+      "model": "aussietweaks:block/ocean_trial_spawner"
+    }
+  }
+}

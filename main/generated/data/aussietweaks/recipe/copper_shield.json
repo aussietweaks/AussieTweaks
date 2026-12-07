@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "shield",
+  "key": {
+    "R": "#minecraft:wooden_tool_materials",
+    "X": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "RXR",
+    "RRR",
+    " R "
+  ],
+  "result": {
+    "id": "aussietweaks:copper_shield"
+  }
+}

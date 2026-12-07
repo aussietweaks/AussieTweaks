@@ -14,11 +14,12 @@ import net.minecraft.world.item.Items;
 import java.util.Calendar;
 import java.util.concurrent.CompletableFuture;
 
+import static com.aussietweaks.tags.ModTags.Items.createTag;
+
 public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
     public ModItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
         super(output, registryLookupFuture);
     }
-
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
@@ -68,7 +69,8 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModItems.WARPED_SWORD))
                 .add(ModItems.getRK(ModItems.BLACKSTONE_SWORD))
                 .add(ModItems.getRK(ModItems.DEEPSLATE_SWORD))
-                .add(ModItems.getRK(ModItems.SULFUR_SWORD));
+                .add(ModItems.getRK(ModItems.SULFUR_SWORD))
+                .add(ModItems.getRK(ModItems.ICE_SWORD));
 
         tag(ItemTags.PICKAXES)
                 .add(ModItems.getRK(ModItems.ACACIA_PICKAXE))
@@ -150,17 +152,32 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModItems.BLACKSTONE_SPEAR))
                 .add(ModItems.getRK(ModItems.DEEPSLATE_SPEAR));
 
+        tag(ModTags.Items.SHIELD)
+                .add(ItemIds.SHIELD)
+                .add(ModItems.getRK(ModItems.COPPER_SHIELD));
+
+
+        tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .add(ModItems.getRK(ModItems.COPPER_SHIELD));
+
         tag(ItemTags.HEAD_ARMOR)
-                .add(ModItems.getRK(ModItems.ARMADILLO_HELMET));
+                .add(ModItems.getRK(ModItems.ARMADILLO_HELMET))
+                .add(ModItems.getRK(ModItems.PHANTOM_HELMET));
 
         tag(ItemTags.CHEST_ARMOR)
-                .add(ModItems.getRK(ModItems.ARMADILLO_HELMET));
+                .add(ModItems.getRK(ModItems.ARMADILLO_CHESTPLATE))
+                .add(ModItems.getRK(ModItems.PHANTOM_CHESTPLATE));
 
         tag(ItemTags.LEG_ARMOR)
-                .add(ModItems.getRK(ModItems.ARMADILLO_HELMET));
+                .add(ModItems.getRK(ModItems.ARMADILLO_LEGGINGS))
+                .add(ModItems.getRK(ModItems.PHANTOM_LEGGINGS));
 
         tag(ItemTags.FOOT_ARMOR)
-                .add(ModItems.getRK(ModItems.ARMADILLO_HELMET));
+                .add(ModItems.getRK(ModItems.ARMADILLO_BOOTS))
+                .add(ModItems.getRK(ModItems.PHANTOM_BOOTS));
+
+        tag(ModTags.Items.PHANTOM_REPAIR)
+                .add(ItemIds.PHANTOM_MEMBRANE);
 
 
     }
@@ -168,3 +185,4 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
 
 }
+

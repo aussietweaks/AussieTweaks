@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/vault",
+  "textures": {
+    "bottom": "aussietweaks:block/ocean_vault_bottom",
+    "front": "aussietweaks:block/ocean_vault_front_off",
+    "side": "aussietweaks:block/ocean_vault_side_off",
+    "top": "aussietweaks:block/ocean_vault_top"
+  }
+}

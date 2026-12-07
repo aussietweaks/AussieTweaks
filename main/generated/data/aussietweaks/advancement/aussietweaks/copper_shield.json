@@ -1,0 +1,33 @@
+{
+  "parent": "aussietweaks:aussietweaks/copper_ingot",
+  "criteria": {
+    "copper_shield": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aussietweaks:copper_shield"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.aussietweaks.copper_shield.description"
+    },
+    "icon": {
+      "id": "aussietweaks:copper_shield"
+    },
+    "title": {
+      "translate": "advancements.aussietweaks.copper_shield.title"
+    }
+  },
+  "requirements": [
+    [
+      "copper_shield"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

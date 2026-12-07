@@ -191,6 +191,18 @@ public class ModAdvancementsProvider extends FabricAdvancementProvider {
                 .addCriterion("brush", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.BRUSH)))
                 .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/brush"));
 
+        AdvancementHolder sniffer_egg = Advancement.Builder.advancement()
+                .parent(brush)
+                .display(Items.SNIFFER_EGG,
+                        Component.translatable("advancements.aussietweaks.sniffer_egg.title"),
+                        Component.translatable("advancements.aussietweaks.sniffer_egg.description"),
+                        AdvancementType.GOAL,
+                        true,
+                        false,
+                        false)
+                .addCriterion("sniffer_egg", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.SNIFFER_EGG)))
+                .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/sniffer_egg"));
+
         AdvancementHolder archeology = Advancement.Builder.advancement()
                 .parent(brush)
                 .display(Items.PRIZE_POTTERY_SHERD,
@@ -239,6 +251,18 @@ public class ModAdvancementsProvider extends FabricAdvancementProvider {
                         false)
                 .addCriterion("shield", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.SHIELD)))
                 .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/shield"));
+
+        AdvancementHolder copper_shield = Advancement.Builder.advancement()
+                .parent(copper_ingot)
+                .display(ModItems.COPPER_SHIELD,
+                        Component.translatable("advancements.aussietweaks.copper_shield.title"),
+                        Component.translatable("advancements.aussietweaks.copper_shield.description"),
+                        AdvancementType.TASK,
+                        true,
+                        false,
+                        false)
+                .addCriterion("copper_shield", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, ModItems.COPPER_SHIELD)))
+                .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/copper_shield"));
 
         AdvancementHolder iron_pickaxe = Advancement.Builder.advancement()
                 .parent(iron_ingot)
@@ -995,6 +1019,7 @@ public class ModAdvancementsProvider extends FabricAdvancementProvider {
                 net.minecraft.world.entity.EntityTypes.ENDERMAN,
                 net.minecraft.world.entity.EntityTypes.ENDERMITE,
                 net.minecraft.world.entity.EntityTypes.EVOKER,
+                net.minecraft.world.entity.EntityTypes.FROSTBITE,
                 net.minecraft.world.entity.EntityTypes.GHAST,
                 net.minecraft.world.entity.EntityTypes.GUARDIAN,
                 net.minecraft.world.entity.EntityTypes.HOGLIN,
@@ -1370,6 +1395,18 @@ public class ModAdvancementsProvider extends FabricAdvancementProvider {
                         false)
                 .addCriterion("bow", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.BOW)))
                 .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/bow"));
+
+        AdvancementHolder iceball = Advancement.Builder.advancement()
+                .parent(sword)
+                .display(Items.ICE_BALL,
+                        Component.translatable("advancements.aussietweaks.iceball.title"),
+                        Component.translatable("advancements.aussietweaks.iceball.description"),
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false)
+                .addCriterion("iceball", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.ICE_BALL)))
+                .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/iceball"));
 
         HolderGetter<Block> blockLookup = BuiltInRegistries.BLOCK;
 
@@ -2116,6 +2153,32 @@ public class ModAdvancementsProvider extends FabricAdvancementProvider {
                         )
                 )
                 .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/ride_strider"));
+
+        Advancement.Builder discBuilder = Advancement.Builder.advancement()
+                .parent(jukebox)
+                .display(
+                        Items.MUSIC_DISC_PIGSTEP,
+                        Component.translatable("advancements.aussietweaks.collect_discs.title"),
+                        Component.translatable("advancements.aussietweaks.collect_discs.description"),
+                        AdvancementType.CHALLENGE,
+                        true,
+                        true,
+                        false
+                );
+
+        BuiltInRegistries.ITEM.listElements()
+                .filter(holder -> holder.key().identifier().getNamespace().equals("minecraft"))
+                .filter(holder -> holder.key().identifier().getPath().startsWith("music_disc_"))
+                .forEach(holder -> {
+                    Item disc = holder.value();
+                    String discName = holder.key().identifier().getPath();
+                    discBuilder.addCriterion(
+                            "has_" + discName,
+                            InventoryChangeTrigger.TriggerInstance.hasItems(disc)
+                    );
+                });
+
+        discBuilder.save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/collect_discs"));
     }
 }
 

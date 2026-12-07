@@ -2,16 +2,29 @@ package com.aussietweaks.item;
 
 import com.aussietweaks.AussieTweaks;
 import com.aussietweaks.food.ModFoods;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.references.ItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 
 public class ModItems {
@@ -145,6 +158,7 @@ public class ModItems {
     public static final Item WARPED_SPEAR = registerItem("warped_spear", properties -> new Item(properties.spear(ToolMaterial.WOOD,  0.65F, 0.7F, 0.75F, 5.0F, 14.0F, 10.0F, 5.1F, 15.0F, 4.6F).durability(60).enchantable(15)));
 
     public static final Item SULFUR_SWORD = registerItem("sulfur_sword", properties -> new SulfurSword(properties.sword(ToolMaterial.STONE, 3F, -2.2F).durability(100).enchantable(15)));
+    public static final Item ICE_SWORD = registerItem("ice_sword", properties -> new IceSword(properties.sword(ToolMaterial.STONE, 3F, -2F).durability(60).enchantable(10)));
     public static final Item BLACKSTONE_SWORD = registerItem("blackstone_sword", properties -> new Item(properties.sword(ToolMaterial.STONE, 3.5F, -2.2F).durability(100).enchantable(15)));
     public static final Item DEEPSLATE_SWORD = registerItem("deepslate_sword", properties -> new Item(properties.sword(ToolMaterial.STONE, 3.5F, -2.6F).durability(130).enchantable(15)));
     public static final Item BLACKSTONE_PICKAXE = registerItem("blackstone_pickaxe", properties -> new Item(properties.pickaxe(ToolMaterial.STONE, 2.5F, -2.6F).durability(100).enchantable(15)));
@@ -200,6 +214,14 @@ public class ModItems {
     public static final Item ARMADILLO_LEGGINGS = registerItem("armadillo_leggings", properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ARMADILLO_ARMOR_MATERIAL, ArmorType.LEGGINGS)));
     public static final Item ARMADILLO_BOOTS = registerItem("armadillo_boots", properties -> new Item(properties.humanoidArmor(ModArmorMaterials.ARMADILLO_ARMOR_MATERIAL, ArmorType.BOOTS)));
 
+    public static final Item PHANTOM_HELMET = registerItem("phantom_helmet", properties -> new Item(properties.humanoidArmor(ModArmorMaterials.PHANTOM_ARMOR_MATERIAL, ArmorType.HELMET)));
+    public static final Item PHANTOM_CHESTPLATE = registerItem("phantom_chestplate", properties -> new Item(properties.humanoidArmor(ModArmorMaterials.PHANTOM_ARMOR_MATERIAL, ArmorType.CHESTPLATE)));
+    public static final Item PHANTOM_LEGGINGS = registerItem("phantom_leggings", properties -> new Item(properties.humanoidArmor(ModArmorMaterials.PHANTOM_ARMOR_MATERIAL, ArmorType.LEGGINGS)));
+    public static final Item PHANTOM_BOOTS = registerItem("phantom_boots", properties -> new Item(properties.humanoidArmor(ModArmorMaterials.PHANTOM_ARMOR_MATERIAL, ArmorType.BOOTS)));
+
+    public static final Item COPPER_SHIELD = registerItem("copper_shield", properties -> new ShieldItem(properties.durability(80).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).repairable(ItemTags.COPPER_TOOL_MATERIALS).equippableUnswappable(EquipmentSlot.OFFHAND).dispensed(DispenseBehaviorIds.EQUIPMENT).delayedComponent(DataComponents.BLOCKS_ATTACKS, (context) -> new BlocksAttacks(0.25F, 1.0F,
+            List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)), new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F), Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)), Optional.of(SoundEvents.SHIELD_BLOCK), Optional.of(SoundEvents.SHIELD_BREAK))).component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)));
+
     public static final Item COMPENDIUM_IRON_WEAPONS = registerItem("compendium_iron_weapons", Item::new);
     public static final Item COMPENDIUM_IRON_TOOLS = registerItem("compendium_iron_tools", Item::new);
     public static final Item COMPENDIUM_IRON_ARMOR = registerItem("compendium_iron_armor", Item::new);
@@ -211,6 +233,10 @@ public class ModItems {
     public static final Item COMPENDIUM_DIAMOND_ARMOR = registerItem("compendium_diamond_armor", Item::new);
     public static final Item COMPENDIUM_RANGED = registerItem("compendium_ranged", Item::new);
     public static final Item COMPENDIUM_WINDSWEPT_MACE = registerItem("compendium_windswept_mace", Item::new);
+    public static final Item COMPENDIUM_TRIDENT = registerItem("compendium_trident", Item::new);
+    public static final Item COMPENDIUM_ICEBALL = registerItem("compendium_iceball", Item::new);
+
+    public static final Item OCEAN_RUIN_KEY = registerItem("ocean_ruin_key", Item::new);
 
     public static final Item DISPENSER_MECHANISM = registerItem("dispenser_mechanism", Item::new);
     public static final Item HANDLE = registerItem("handle", Item::new);

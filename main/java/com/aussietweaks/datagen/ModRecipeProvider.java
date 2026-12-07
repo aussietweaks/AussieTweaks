@@ -1,24 +1,40 @@
 package com.aussietweaks.datagen;
 
+import com.aussietweaks.AussieTweaks;
 import com.aussietweaks.item.ModItems;
 import com.aussietweaks.tags.ModTags;
+import com.azure.json.models.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.client.color.item.Potion;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.predicates.PotionsPredicate;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CookingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.client.color.item.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -40,109 +56,336 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         CookingBookCategory.FOOD, // Category
                         ModItems.FRIED_AXOLOTL, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                        Ingredient.of(ModItems.AXOLOTL_MEAT),
+                        RecipeCategory.FOOD,
+                        ModItems.FRIED_AXOLOTL,
+                        0.1f,
+                        600
+                        )
+                        .unlockedBy(getHasName(ModItems.AXOLOTL_MEAT), has(ModItems.AXOLOTL_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "fried_axolotl_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.AXOLOTL_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.FRIED_AXOLOTL,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.FRIED_AXOLOTL), has(ModItems.FRIED_AXOLOTL))
+                        .save(output, AussieTweaks.id("fried_axolotl_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.ARMADILLO_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.COOKED_ARMADILLO_MEAT, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.ARMADILLO_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.COOKED_ARMADILLO_MEAT,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.ARMADILLO_MEAT), has(ModItems.ARMADILLO_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "cooked_armadillo_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.ARMADILLO_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.COOKED_ARMADILLO_MEAT,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.ARMADILLO_MEAT), has(ModItems.ARMADILLO_MEAT))
+                        .save(output, AussieTweaks.id("cooked_armadillo_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.BAT_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.COOKED_BAT_MEAT, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.BAT_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.COOKED_BAT_MEAT,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.BAT_MEAT), has(ModItems.BAT_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "cooked_bat_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.BAT_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.COOKED_BAT_MEAT,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.BAT_MEAT), has(ModItems.BAT_MEAT))
+                        .save(output, AussieTweaks.id("cooked_bat_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.CAMEL_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.CAMEL_STEAK, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.CAMEL_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.CAMEL_STEAK,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.CHERRY_AXE), has(ModItems.CAMEL_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "camel_steak_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.CAMEL_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.CAMEL_STEAK,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.CAMEL_MEAT), has(ModItems.CAMEL_MEAT))
+                        .save(output, AussieTweaks.id("cooked_camel_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.GOAT_MUTTON), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.COOKED_GOAT_MUTTON, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.GOAT_MUTTON),
+                                RecipeCategory.FOOD,
+                                ModItems.COOKED_GOAT_MUTTON,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.GOAT_MUTTON), has(ModItems.GOAT_MUTTON))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "cooked_goat_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.GOAT_MUTTON),
+                                RecipeCategory.FOOD,
+                                ModItems.COOKED_GOAT_MUTTON,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.GOAT_MUTTON), has(ModItems.GOAT_MUTTON))
+                        .save(output, AussieTweaks.id("cooked_goat_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.LLAMA_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.LLAMA_STEAK, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.LLAMA_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.LLAMA_STEAK,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.LLAMA_MEAT), has(ModItems.LLAMA_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "llama_steak_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.LLAMA_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.LLAMA_STEAK,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.LLAMA_MEAT), has(ModItems.LLAMA_MEAT))
+                        .save(output, AussieTweaks.id("cooked_llama_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.NAUTILUS_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.FRIED_NAUTILUS_MEAT, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.NAUTILUS_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.FRIED_NAUTILUS_MEAT,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.NAUTILUS_MEAT), has(ModItems.NAUTILUS_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "fried_nautilus_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.NAUTILUS_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.FRIED_NAUTILUS_MEAT,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.NAUTILUS_MEAT), has(ModItems.NAUTILUS_MEAT))
+                        .save(output, AussieTweaks.id("cooked_nautilus_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.SQUID_TENTACLES), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.FRIED_SQUID, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.SQUID_TENTACLES),
+                                RecipeCategory.FOOD,
+                                ModItems.FRIED_SQUID,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.SQUID_TENTACLES), has(ModItems.FRIED_SQUID))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "fried_squid_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.SQUID_TENTACLES),
+                                RecipeCategory.FOOD,
+                                ModItems.FRIED_SQUID,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.SQUID_TENTACLES), has(ModItems.SQUID_TENTACLES))
+                        .save(output, AussieTweaks.id("cooked_squid_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.PANDA_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.PANDA_STEAK, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.PANDA_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.PANDA_STEAK,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.PANDA_MEAT), has(ModItems.PANDA_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "panda_steak_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.PANDA_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.PANDA_STEAK,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.PANDA_MEAT), has(ModItems.PANDA_MEAT))
+                        .save(output, AussieTweaks.id("cooked_panda_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.POLAR_BEAR_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.POLAR_BEAR_STEAK, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.POLAR_BEAR_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.POLAR_BEAR_STEAK,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.POLAR_BEAR_MEAT), has(ModItems.POLAR_BEAR_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "polar_bear_steak_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.POLAR_BEAR_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.POLAR_BEAR_STEAK,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.POLAR_BEAR_MEAT), has(ModItems.POLAR_BEAR_MEAT))
+                        .save(output, AussieTweaks.id("cooked_polar_bear_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.SNIFFER_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.SNIFFER_STEAK, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.SNIFFER_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.SNIFFER_STEAK,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.SNIFFER_MEAT), has(ModItems.SNIFFER_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "sniffer_steak_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.SNIFFER_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.SNIFFER_STEAK,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.SNIFFER_MEAT), has(ModItems.SNIFFER_MEAT))
+                        .save(output, AussieTweaks.id("cooked_sniffer_meat_from_smoking").toString());
                 oreSmelting(
                         List.of(ModItems.STALLION_MEAT), // Inputs
                         RecipeCategory.FOOD, // Category
                         CookingBookCategory.FOOD, // Category
                         ModItems.STALLION_STEAK, // Output
                         0.1f, // Experience
-                        300, // Cooking time
+                        200, // Cooking time
                         "" // group
                 );
-
+                SimpleCookingRecipeBuilder.campfireCooking(
+                                Ingredient.of(ModItems.STALLION_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.STALLION_STEAK,
+                                0.1f,
+                                600
+                        )
+                        .unlockedBy(getHasName(ModItems.STALLION_MEAT), has(ModItems.STALLION_MEAT))
+                        .save(this.output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath("aussietweaks", "stallion_steak_food_from_campfire_cooking")));
+                SimpleCookingRecipeBuilder.smoking(
+                                Ingredient.of(ModItems.STALLION_MEAT),
+                                RecipeCategory.FOOD,
+                                ModItems.STALLION_STEAK,
+                                0.35f,
+                                100
+                        )
+                        .unlockedBy(getHasName(ModItems.STALLION_MEAT), has(ModItems.STALLION_MEAT))
+                        .save(output, AussieTweaks.id("cooked_stallion_meat_from_smoking").toString());
                 shapeless(RecipeCategory.FOOD, ModItems.NETHER_STAR_STEAK) // You can also specify an int to produce more than one
                         .requires(ModItems.NETHER_STAR_DUST) // You can also specify an int to require more than one, or a tag to accept multiple things
                         .requires(ModTags.Items.COOKED_MEATS)
@@ -153,7 +396,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .requires(ModTags.Items.COOKED_MEATS)
                         .requires(ModTags.Items.COOKED_MEATS)
                         .requires(ModTags.Items.COOKED_MEATS)
-                        // Create an advancement that gives you the recipe
                         .unlockedBy(getHasName(ModItems.NETHER_STAR_DUST), has(ModItems.NETHER_STAR_DUST))
                         .save(output);
 
@@ -449,12 +691,20 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.POTENT_SULFUR), has(Items.POTENT_SULFUR))
                         .group("stone_sword")
                         .save(output);
-                shapeless(RecipeCategory.MISC, ModItems.COMPENDIUM_IRON_WEAPONS, 2) // You can also specify an int to produce more than one
+                shaped(RecipeCategory.COMBAT, ModItems.ICE_SWORD)
+                        .pattern("R")
+                        .pattern("R")
+                        .pattern("X")
+                        .define('R', Items.BLUE_ICE)
+                        .define('X', Items.STICK)
+                        .unlockedBy(getHasName(Items.BLUE_ICE), has(Items.BLUE_ICE))
+                        .group("stone_sword")
+                        .save(output);
+                shapeless(RecipeCategory.MISC, ModItems.COMPENDIUM_IRON_WEAPONS, 2)
                         .requires(Items.IRON_INGOT)
                         .requires(Items.IRON_INGOT)
                         .requires(Items.BOOK)
                         .requires(ModItems.COMPENDIUM_IRON_WEAPONS)
-                        // Create an advancement that gives you the recipe
                         .unlockedBy(getHasName(ModItems.COMPENDIUM_IRON_WEAPONS), has(ModItems.COMPENDIUM_IRON_WEAPONS))
                         .save(output);
                 shapeless(RecipeCategory.MISC, ModItems.COMPENDIUM_IRON_TOOLS, 2) // You can also specify an int to produce more than one
@@ -536,6 +786,22 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .requires(ModItems.COMPENDIUM_WINDSWEPT_MACE)
                         // Create an advancement that gives you the recipe
                         .unlockedBy(getHasName(ModItems.COMPENDIUM_WINDSWEPT_MACE), has(ModItems.COMPENDIUM_WINDSWEPT_MACE))
+                        .save(output);
+                shapeless(RecipeCategory.MISC, ModItems.COMPENDIUM_TRIDENT, 2) // You can also specify an int to produce more than one
+                        .requires(Items.PRISMARINE_SHARD)
+                        .requires(Items.DIAMOND)
+                        .requires(Items.BOOK)
+                        .requires(ModItems.COMPENDIUM_TRIDENT)
+                        // Create an advancement that gives you the recipe
+                        .unlockedBy(getHasName(ModItems.COMPENDIUM_TRIDENT), has(ModItems.COMPENDIUM_TRIDENT))
+                        .save(output);
+                shapeless(RecipeCategory.MISC, ModItems.COMPENDIUM_ICEBALL, 2) // You can also specify an int to produce more than one
+                        .requires(Items.BLUE_ICE)
+                        .requires(Items.BLUE_ICE)
+                        .requires(Items.BOOK)
+                        .requires(ModItems.COMPENDIUM_ICEBALL)
+                        // Create an advancement that gives you the recipe
+                        .unlockedBy(getHasName(ModItems.COMPENDIUM_ICEBALL), has(ModItems.COMPENDIUM_ICEBALL))
                         .save(output);
                 shaped(RecipeCategory.MISC, ModItems.DISPENSER_MECHANISM)
                         .pattern(" RS")
@@ -670,6 +936,36 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern("R R")
                         .define('R', Items.ARMADILLO_SCUTE)
                         .unlockedBy(getHasName(Items.ARMADILLO_SCUTE), has(Items.ARMADILLO_SCUTE))
+                        .group("")
+                        .save(output);
+                shaped(RecipeCategory.COMBAT, ModItems.PHANTOM_HELMET)
+                        .pattern("RRR")
+                        .pattern("R R")
+                        .define('R', Items.PHANTOM_MEMBRANE)
+                        .unlockedBy(getHasName(Items.PHANTOM_MEMBRANE), has(Items.PHANTOM_MEMBRANE))
+                        .group("")
+                        .save(output);
+                shaped(RecipeCategory.COMBAT, ModItems.PHANTOM_CHESTPLATE)
+                        .pattern("R R")
+                        .pattern("RRR")
+                        .pattern("RRR")
+                        .define('R', Items.PHANTOM_MEMBRANE)
+                        .unlockedBy(getHasName(Items.PHANTOM_MEMBRANE), has(Items.PHANTOM_MEMBRANE))
+                        .group("")
+                        .save(output);
+                shaped(RecipeCategory.COMBAT, ModItems.PHANTOM_LEGGINGS)
+                        .pattern("RRR")
+                        .pattern("R R")
+                        .pattern("R R")
+                        .define('R', Items.PHANTOM_MEMBRANE)
+                        .unlockedBy(getHasName(Items.PHANTOM_MEMBRANE), has(Items.PHANTOM_MEMBRANE))
+                        .group("")
+                        .save(output);
+                shaped(RecipeCategory.COMBAT, ModItems.PHANTOM_BOOTS)
+                        .pattern("R R")
+                        .pattern("R R")
+                        .define('R', Items.PHANTOM_MEMBRANE)
+                        .unlockedBy(getHasName(Items.PHANTOM_MEMBRANE), has(Items.PHANTOM_MEMBRANE))
                         .group("")
                         .save(output);
                 shaped(RecipeCategory.COMBAT, ModItems.COPPER_MACE)
@@ -1467,10 +1763,75 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.COBBLED_DEEPSLATE), has(Items.COBBLED_DEEPSLATE))
                         .group("stone_spear")
                         .save(output);
-            }
+                shaped(RecipeCategory.COMBAT, ModItems.COPPER_SHIELD)
+                        .pattern("RXR")
+                        .pattern("RRR")
+                        .pattern(" R ")
+                        .define('R', ItemTags.WOODEN_TOOL_MATERIALS)
+                        .define('X', Items.COPPER_INGOT)
+                        .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                        .group("shield")
+                        .save(output);
+                shaped(RecipeCategory.COMBAT, Items.TRIDENT)
+                        .pattern("XXX")
+                        .pattern(" R ")
+                        .pattern(" RC")
+                        .define('R', Items.DIAMOND)
+                        .define('X', Items.PRISMARINE_SHARD)
+                        .define('C', ModItems.COMPENDIUM_TRIDENT)
+                        .unlockedBy(getHasName(Items.PRISMARINE_SHARD), has(Items.PRISMARINE_SHARD))
+                        .unlockedBy(getHasName(ModItems.COMPENDIUM_TRIDENT), has(ModItems.COMPENDIUM_TRIDENT))
+                        .group("")
+                        .save(output);
+                shapeless(RecipeCategory.COMBAT, Items.ICE_BALL, 2)
+                        .requires(Items.BLUE_ICE)
+                        .requires(ModItems.COMPENDIUM_ICEBALL)
+                        .unlockedBy(getHasName(Items.ICE_BALL), has(Items.ICE_BALL))
+                        .unlockedBy(getHasName(ModItems.COMPENDIUM_ICEBALL), has(ModItems.COMPENDIUM_ICEBALL))
+                        .save(output);
 
+                BuiltInRegistries.POTION.listElements().forEach(potionHolder -> {
+                    if (potionHolder.is(Potions.LUCK)) {
+                        return;
+                    }
+
+                    Identifier id = potionHolder.key().identifier();
+                    String path = id.getPath();
+
+                    PotionIngredient input = new PotionIngredient(
+                            Ingredient.of(Items.SPLASH_POTION),
+                            Optional.of(PotionsPredicate.ofPotion(potionHolder))
+                    );
+
+                    PotionIngredient reagent = new PotionIngredient(
+                            Ingredient.of(Items.POTENT_SULFUR),
+                            Optional.empty()
+                    );
+
+                    ItemStackTemplate result = new ItemStackTemplate(
+                            Items.LINGERING_POTION.builtInRegistryHolder(),
+                            1,
+                            DataComponentPatch.builder()
+                                    .set(DataComponents.POTION_CONTENTS, new PotionContents(potionHolder))
+                                    .build()
+                    );
+
+                    Identifier vanillaId = Identifier.withDefaultNamespace(
+                            "brewing/splash_potion_" + path + "_dragon_breath"
+                    );
+
+                    this.output.accept(
+                            ResourceKey.create(Registries.RECIPE, vanillaId),
+                            new BrewingRecipe(input, reagent, result),
+                            null
+                    );
+                });
+            }
         };
     }
 
+    @Override
+    public String getName() {
+        return "Potent Sulfur Lingering Brewing Recipes";
+    }
 }
-

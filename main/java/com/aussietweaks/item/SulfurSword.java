@@ -11,11 +11,9 @@ public class SulfurSword extends Item {
         super(properties);
     }
 
-    // OPTION A: Triggers when hitting an entity (Left-Click)
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (!target.level().isClientSide()) {
-            // Applies Poison II for 5 seconds (100 ticks) to the target
             target.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 160, 1));
             target.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 0));
         }

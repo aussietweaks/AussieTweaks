@@ -19,8 +19,10 @@ public class ModTags {
     public static class Items {
         public static final TagKey<Item> COOKED_MEATS = createTag("cooked_meats");
         public static final TagKey<Item> METAL_MACE = createTag("metal_mace");
+        public static final TagKey<Item> PHANTOM_REPAIR = createTag("phantom_repair");
+        public static final TagKey<Item> SHIELD = createTag("shield");
 
-        private static TagKey<Item> createTag(String name) {
+        public static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, name));
         }
     }

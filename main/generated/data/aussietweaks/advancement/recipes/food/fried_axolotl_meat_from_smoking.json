@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fried_axolotl": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aussietweaks:fried_axolotl"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "aussietweaks:fried_axolotl_meat_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fried_axolotl"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aussietweaks:fried_axolotl_meat_from_smoking"
+    ]
+  }
+}

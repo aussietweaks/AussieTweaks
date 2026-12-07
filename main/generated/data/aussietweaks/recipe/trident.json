@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "aussietweaks:compendium_trident",
+    "R": "minecraft:diamond",
+    "X": "minecraft:prismarine_shard"
+  },
+  "pattern": [
+    "XXX",
+    " R ",
+    " RC"
+  ],
+  "result": {
+    "id": "minecraft:trident"
+  }
+}

@@ -18,16 +18,20 @@
 		"main": [
 			"com.aussietweaks.AussieTweaks"
 		],
+		"client": [
+			"com.aussietweaks.AussieTweaksClient"
+		],
 		"fabric-datagen": [
 			"com.aussietweaks.AussieTweaksDataGenerator"
 		]
 	},
+	"accessWidener": "aussietweaks.accesswidener",
 	"mixins": [
 		"aussietweaks.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
+		"minecraft": "~26.4-pre.1",
 		"java": ">=25",
 		"fabric-api": "*"
 	}

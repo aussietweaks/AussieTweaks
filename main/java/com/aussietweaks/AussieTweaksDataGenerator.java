@@ -14,6 +14,7 @@ public class AussieTweaksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModItemTagsProvider::new);
 		pack.addProvider(ModEquipmentAssetProvider::new);
 		pack.addProvider(ModAdvancementsProvider::new);
+		pack.addProvider(ModLootTableProvider::new);
 
 	}
 }
