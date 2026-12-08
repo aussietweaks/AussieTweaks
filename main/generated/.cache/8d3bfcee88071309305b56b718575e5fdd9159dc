@@ -1,4 +1,4 @@
-// 26.4-rc-1	-999999999-01-01T00:00:00	AussieTweaks/Advancements
+// 26.4	-999999999-01-01T00:00:00	AussieTweaks/Advancements
 b8302e02eb383116e6e2dfc1e5870d5ee6d824e7 data/aussietweaks/advancement/aussietweaks/all_seed.json
 f7602e240c4eb7e193537604b923158b8fe400cf data/aussietweaks/advancement/aussietweaks/allay_delivery.json
 5df316b926e76de70f510fcc89c93e862eb2f771 data/aussietweaks/advancement/aussietweaks/ancient_debris.json
@@ -95,6 +95,7 @@ a5262976042893dc807a9645098034eb67854d29 data/aussietweaks/advancement/aussietwe
 d3e27b7fba10088b214956baaabefcf06db015bd data/aussietweaks/advancement/aussietweaks/trial.json
 ac5d49208a29156d84df64cfcf8ebe77dbe6fdbb data/aussietweaks/advancement/aussietweaks/trident.json
 a6e417c8a62047ffbfe2d8852384c020dc9520af data/aussietweaks/advancement/aussietweaks/vault.json
+d4a8ae70afddce5bea65b2107a002d596b19752d data/aussietweaks/advancement/aussietweaks/wind_charge.json
 fc0c0687e251a81c32e097874891d5c083f43e5b data/aussietweaks/advancement/aussietweaks/wither.json
 5984b9d03203f9aff88894f728503d354182ec44 data/aussietweaks/advancement/aussietweaks/wither_skull.json
 82d768f778861d32f1ee45eea4f625495292b545 data/aussietweaks/advancement/aussietweaks/wolf.json

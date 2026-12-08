@@ -1408,6 +1408,18 @@ public class ModAdvancementsProvider extends FabricAdvancementProvider {
                 .addCriterion("iceball", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.ICE_BALL)))
                 .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/iceball"));
 
+        AdvancementHolder wind_charge = Advancement.Builder.advancement()
+                .parent(sword)
+                .display(Items.WIND_CHARGE,
+                        Component.translatable("advancements.aussietweaks.wind_charge.title"),
+                        Component.translatable("advancements.aussietweaks.wind_charge.description"),
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false)
+                .addCriterion("wind_charge", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.WIND_CHARGE)))
+                .save(output, Identifier.fromNamespaceAndPath(AussieTweaks.MOD_ID, "aussietweaks/wind_charge"));
+
         HolderGetter<Block> blockLookup = BuiltInRegistries.BLOCK;
 
         AdvancementHolder seed = Advancement.Builder.advancement()

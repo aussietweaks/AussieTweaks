@@ -1,4 +1,4 @@
-// 26.4-rc-1	-999999999-01-01T00:00:00	AussieTweaks/Potent Sulfur Lingering Brewing Recipes
+// 26.4	-999999999-01-01T00:00:00	AussieTweaks/Potent Sulfur Lingering Brewing Recipes
 d89a0b5e80d59453a164fe0af11969c18f5130c8 data/aussietweaks/advancement/recipes/combat/acacia_spear.json
 c40ce168497bc15736fe71700152ffd9af7224ce data/aussietweaks/advancement/recipes/combat/acacia_sword.json
 15f07a702062ac2b25d46363056286e8e991ab2b data/aussietweaks/advancement/recipes/combat/armadillo_boots.json
@@ -320,7 +320,7 @@ c9986909b0e8c0cea865264c4993e7a0ec51acb4 data/aussietweaks/recipe/gold_blade.jso
 ee41fbbc356a50c4d491ad4100e7a10548f9908f data/aussietweaks/recipe/gold_shovel_head.json
 d1c2f0d8aece20be50dff0a85b8fedf1384f540f data/aussietweaks/recipe/gold_spear_head.json
 3b5be5abd4a913d5f0d0cfb07d55a686ce3a8f96 data/aussietweaks/recipe/handle.json
-20898204174190265f11ee78dede150ed2904b98 data/aussietweaks/recipe/ice_ball.json
+67f6f6c6d78e54fb4c4097113e66a606c0720a7d data/aussietweaks/recipe/ice_ball.json
 d52e6380f8c9ce3d47fa981a3f82b10b5d7800c8 data/aussietweaks/recipe/ice_sword.json
 299c9acd8e635fbeabeb3bc878c38962c237f5d1 data/aussietweaks/recipe/iron_axe_head.json
 bdf2cdb4fb02c05091e796197a5384916c8c0e4c data/aussietweaks/recipe/iron_blade.json

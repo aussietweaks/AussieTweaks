@@ -1783,7 +1783,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.COMPENDIUM_TRIDENT), has(ModItems.COMPENDIUM_TRIDENT))
                         .group("")
                         .save(output);
-                shapeless(RecipeCategory.COMBAT, Items.ICE_BALL, 2)
+                shapeless(RecipeCategory.COMBAT, Items.ICE_BALL, 8)
                         .requires(Items.BLUE_ICE)
                         .requires(ModItems.COMPENDIUM_ICEBALL)
                         .unlockedBy(getHasName(Items.ICE_BALL), has(Items.ICE_BALL))

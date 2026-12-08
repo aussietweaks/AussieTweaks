@@ -1,0 +1,32 @@
+{
+  "parent": "aussietweaks:aussietweaks/sword",
+  "criteria": {
+    "wind_charge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wind_charge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.aussietweaks.wind_charge.description"
+    },
+    "icon": {
+      "id": "minecraft:wind_charge"
+    },
+    "title": {
+      "translate": "advancements.aussietweaks.wind_charge.title"
+    }
+  },
+  "requirements": [
+    [
+      "wind_charge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
